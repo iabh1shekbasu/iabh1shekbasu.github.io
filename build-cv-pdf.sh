@@ -15,7 +15,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$(dirname "$OUT")"
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
-  --virtual-time-budget=8000 --print-to-pdf="$TMP/cv.pdf" "file://$PWD/cv.html" 2>/dev/null
+  --virtual-time-budget=8000 --print-to-pdf="$TMP/cv.pdf" "file://$PWD/cv.html?print" 2>/dev/null
 [[ -s "$TMP/cv.pdf" ]] || { echo "PDF was not written" >&2; exit 1; }
 # Chrome flags its output as a download (quarantine). Copy the bytes into a
 # fresh file so the committed PDF carries no such flag.
