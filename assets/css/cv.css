@@ -84,3 +84,8 @@ html.cv-doc,html.cv-doc body{background:#EFE8DD;}
   .sheet{width:auto;margin:0;padding:0;box-shadow:none;}
   .lab{break-after:avoid;}
 }
+
+.sheet section{padding:0;}
+.sheet .s{padding-left:calc(var(--lw) + var(--lg));}
+.sheet h1,.sheet h2,.sheet h3{font-family:inherit;letter-spacing:0;}
+@media print{nav{display:none !important;}}
