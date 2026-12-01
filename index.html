@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abhishek Basu</title>
   <meta name="description" content="Abhishek Basu is a Ph.D. student in Computer Vision at MBZUAI working on self-evolving multimodal models and trustworthy, privacy-preserving AI.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FAF9F6">
   <meta property="og:title" content="Abhishek Basu">
   <meta property="og:description" content="Ph.D. student in Computer Vision at MBZUAI.">
   <meta property="og:image" content="https://abasu.ai/assets/img/profile.jpg">
@@ -16,9 +18,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/eml.js" defer></script>
+  <script src="assets/js/pubs.js" defer></script>
 </head>
 <body>
 <!--
@@ -30,6 +33,14 @@
      Unscramble button themselves.
   Everything else on this page is accurate. Carry on.
 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5v6h4v-2M9 13c0 2-1 3.5-3 4M19 7h-4v6h4v-2M19 13c0 2-1 3.5-3 4"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9.5" r="1.4"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-2"/><path d="M6 14h12v7H6z"/></symbol>
+  </svg>
   <nav>
     <div class="main-container">
       <a class="brand" href="index.html"><img src="assets/img/mark.png" width="22" height="22" alt="">Abhishek Basu</a>
@@ -105,24 +116,26 @@
         </div>
 
         <div class="news-section">
-          <h2>Latest News <button type="button" id="see-all-link" class="see-all">(see&nbsp;all)</button></h2>
+          <h2>Latest News <button type="button" id="see-all-link" class="see-all" aria-expanded="false" aria-controls="news-more">(see&nbsp;all)</button></h2>
           <div class="news-container">
-            <div class="news"><span class="date">Oct'26</span><span>Runner-up at the <strong>Eyes on Heritage Hackathon</strong> at the Natural History Museum Abu Dhabi.</span></div>
-            <div class="news"><span class="date">Oct'26</span><span>New preprint: <a href="https://arxiv.org/abs/2610.01944"><em>Anti-Persona: Protecting Images from Personalized Vision-Language Models</em></a>.</span></div>
+            <div class="news"><span class="date">Oct'26</span><span><span class="pill award">Runner-up</span> at the <strong>Eyes on Heritage Hackathon</strong> at the Natural History Museum Abu Dhabi.</span></div>
+            <div class="news"><span class="date">Oct'26</span><span><span class="pill pre">Preprint</span> <a href="https://arxiv.org/abs/2610.01944"><em>Anti-Persona: Protecting Images from Personalized Vision-Language Models</em></a> is on arXiv.</span></div>
             <div class="news"><span class="date">Aug'26</span><span>I started my <strong>PhD</strong> at <a href="https://mbzuai.ac.ae/">MBZUAI</a> with <a href="https://scholar.google.com/citations?user=zvaeYnUAAAAJ&amp;hl=en">Prof. Fahad Khan</a> and <a href="https://scholar.google.com/citations?user=M59O9lkAAAAJ&amp;hl=en">Prof. Salman Khan</a>.</span></div>
-            <div class="news"><span class="date">May'26</span><span>New preprint: <a href="https://arxiv.org/abs/2605.18719"><em>SafeDiffusion-R1: Online Reward Steering for Safe Diffusion Post-Training</em></a>.</span></div>
-            <div class="news"><span class="date">Feb'26</span><span><a href="https://arxiv.org/abs/2602.19024"><em>Towards Calibrating Prompt Tuning of Vision-Language Models</em></a> accepted at <span class="venue">CVPR'26</span>.</span></div>
-            <div class="news"><span class="date">Sep'25</span><span>I was awarded the <a href="https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa"><strong>UAE Golden Visa</strong></a> (10-year residency) for outstanding graduates.</span></div>
-            <div class="news"><span class="date">Sep'25</span><span>I received a $4,500 travel grant to present <a href="https://arxiv.org/abs/2509.15226">CalibPrompt</a> at <span class="venue">BMVC'25</span> in Sheffield.</span></div>
-            <div class="news"><span class="date">Aug'25</span><span>I presented my thesis at the <a href="https://cispa.de/summer-school-2025"><strong>CISPA–ELLIS Summer School</strong></a> on Trustworthy AI in Saarbrücken, with a €1,000 travel grant.</span></div>
-            <div class="news"><span class="date">Jul'25</span><span><a href="https://arxiv.org/abs/2509.15226"><em>CalibPrompt</em></a> accepted at <span class="venue">BMVC'25</span>. I joined the <a href="https://www.sprintai.org/">SPriNT-AI Lab</a> as a Research Engineer.</span></div>
-            <div class="news"><span class="date">Apr'25</span><span><strong>Best Poster Award</strong> at the MBZUAI Research Symposium, among 50+ MSc and PhD submissions.</span></div>
-            <div class="news"><span class="date">Nov'24</span><span>2nd place at the <a href="https://insilico.com/ism-events/abu-dhabi/hackathon2024">AI-driven Drug Discovery Hackathon</a> by Insilico Medicine.</span></div>
-            <div class="news"><span class="date">Jul'24</span><span><a href="https://arxiv.org/abs/2408.11493"><em>XDT-CXR</em></a> accepted at <span class="venue">MLHC'24</span>.</span></div>
-            <div class="news"><span class="date">Mar'24</span><span><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0298527"><em>MENet</em></a> accepted at <span class="venue">PLOS One</span>.</span></div>
-            <div class="news"><span class="date">Nov'23</span><span><a href="https://link.springer.com/article/10.1007/s00521-023-09130-7">Lung cancer detection ensemble</a> accepted at <span class="venue">Neural Comput. &amp; Appl.</span></span></div>
-            <div class="news"><span class="date">Aug'23</span><span>I started my MSc in Computer Vision at <a href="https://mbzuai.ac.ae/">MBZUAI</a> on a fully funded scholarship.</span></div>
-            <div class="news"><span class="date">Oct'22</span><span><a href="https://link.springer.com/chapter/10.1007/978-3-031-34127-4_44">Lung nodule segmentation paper</a> accepted as an <strong>oral</strong> at <span class="venue">APAMCS'22</span>.</span></div>
+            <div class="news"><span class="date">May'26</span><span><span class="pill pre">Preprint</span> <a href="https://arxiv.org/abs/2605.18719"><em>SafeDiffusion-R1: Online Reward Steering for Safe Diffusion Post-Training</em></a> is on arXiv.</span></div>
+            <div class="news"><span class="date">Feb'26</span><span><a href="https://arxiv.org/abs/2602.19024"><em>Towards Calibrating Prompt Tuning of Vision-Language Models</em></a> accepted at <span class="pill top">CVPR'26</span>.</span></div>
+            <div class="news-more" id="news-more"><div>
+              <div class="news"><span class="date">Sep'25</span><span>I was awarded the <a href="https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa"><span class="pill award">UAE Golden Visa</span></a> (10-year residency) for outstanding graduates.</span></div>
+              <div class="news"><span class="date">Sep'25</span><span>I received a $4,500 travel grant to present <a href="https://arxiv.org/abs/2509.15226">CalibPrompt</a> at <span class="pill other">BMVC'25</span> in Sheffield.</span></div>
+              <div class="news"><span class="date">Aug'25</span><span>I presented my thesis at the <a href="https://cispa.de/summer-school-2025"><strong>CISPA–ELLIS Summer School</strong></a> on Trustworthy AI in Saarbrücken, with a €1,000 travel grant.</span></div>
+              <div class="news"><span class="date">Jul'25</span><span><a href="https://arxiv.org/abs/2509.15226"><em>CalibPrompt</em></a> accepted at <span class="pill other">BMVC'25</span>. I joined the <a href="https://www.sprintai.org/">SPriNT-AI Lab</a> as a Research Engineer.</span></div>
+              <div class="news"><span class="date">Apr'25</span><span><span class="pill award">Best Poster Award</span> at the MBZUAI Research Symposium, among 50+ MSc and PhD submissions.</span></div>
+              <div class="news"><span class="date">Nov'24</span><span><span class="pill award">2nd place</span> at the <a href="https://insilico.com/ism-events/abu-dhabi/hackathon2024">AI-driven Drug Discovery Hackathon</a> by Insilico Medicine.</span></div>
+              <div class="news"><span class="date">Jul'24</span><span><a href="https://arxiv.org/abs/2408.11493"><em>XDT-CXR</em></a> accepted at <span class="pill other">MLHC'24</span>.</span></div>
+              <div class="news"><span class="date">Mar'24</span><span><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0298527"><em>MENet</em></a> accepted at <span class="pill other">PLOS One</span>.</span></div>
+              <div class="news"><span class="date">Nov'23</span><span><a href="https://link.springer.com/article/10.1007/s00521-023-09130-7">Lung cancer detection ensemble</a> accepted at <span class="pill other">Neural Comput. &amp; Appl.</span></span></div>
+              <div class="news"><span class="date">Aug'23</span><span>I started my MSc in Computer Vision at <a href="https://mbzuai.ac.ae/">MBZUAI</a> on a fully funded scholarship.</span></div>
+              <div class="news"><span class="date">Oct'22</span><span><a href="https://link.springer.com/chapter/10.1007/978-3-031-34127-4_44">Lung nodule segmentation paper</a> accepted as an <span class="pill award">Oral</span> at <span class="pill other">APAMCS'22</span>.</span></div>
+            </div></div>
           </div>
         </div>
       </div>
@@ -131,13 +144,73 @@
 
   <section id="selected">
     <div class="main-container">
-      <h2>Selected publications <a class="see-all" href="publications.html">(see&nbsp;all)</a></h2>
-      <ul class="sel">
-        <li><span class="venue">Preprint</span><a href="https://arxiv.org/abs/2610.01944">Anti-Persona: Protecting Images from Personalized Vision-Language Models</a></li>
-        <li><span class="venue">CVPR'26</span><a href="https://arxiv.org/abs/2602.19024">Towards Calibrating Prompt Tuning of Vision-Language Models</a></li>
-        <li><span class="venue">Preprint</span><a href="https://arxiv.org/abs/2605.18719">SafeDiffusion-R1: Online Reward Steering for Safe Diffusion Post-Training</a></li>
-        <li><span class="venue">BMVC'25</span><a href="https://arxiv.org/abs/2509.15226">CalibPrompt: Calibration-Aware Prompt Learning for Medical Vision-Language Models</a></li>
-      </ul>
+      <h2 class="sec-head">Selected publications <a class="more-link" href="publications.html">View all publications &rarr;</a></h2>
+      <div class="pubs">
+        <article class="pc" data-type="pre" data-topic="safety">
+          <a class="pc-thumb" href="https://arxiv.org/abs/2610.01944" tabindex="-1" aria-hidden="true"><img src="assets/img/papers/anti-persona.jpg" alt="" loading="lazy"></a>
+          <div class="pc-body">
+            <div class="pc-meta"><span class="pill pre">Preprint</span></div>
+            <h3 class="pc-title"><a href="https://arxiv.org/abs/2610.01944">Anti-Persona: Protecting Images from Personalized Vision-Language Models</a></h3>
+            <p class="pc-authors"><b class="me">Abhishek Basu</b>*, Fahad Shamshad*, Karthik Nandakumar</p>
+            <p class="pc-tldr">An image-level defense that perturbs photos so personalized vision-language models cannot bind or recognise a person’s identity.</p>
+            <div class="pc-actions"><a class="act" href="https://arxiv.org/abs/2610.01944"><svg><use href="#i-doc"/></svg>arXiv</a><a class="act" href="https://arxiv.org/pdf/2610.01944"><svg><use href="#i-pdf"/></svg>PDF</a><a class="act" href="https://github.com/iabh1shekbasu/anti-persona"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+          </div>
+          <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@article{basu2026antipersona,
+  title     = {Anti-Persona: Protecting Images from Personalized Vision-Language Models},
+  author    = {Basu, Abhishek and Shamshad, Fahad and Nandakumar, Karthik},
+  journal   = {arXiv preprint arXiv:2610.01944},
+  year      = {2026}
+}</code></pre></div></div>
+        </article>
+        <article class="pc" data-type="conf" data-topic="calib">
+          <a class="pc-thumb" href="https://arxiv.org/abs/2602.19024" tabindex="-1" aria-hidden="true"><img src="assets/img/papers/tcpt.jpg" alt="" loading="lazy"></a>
+          <div class="pc-body">
+            <div class="pc-meta"><span class="pill top">CVPR'26</span></div>
+            <h3 class="pc-title"><a href="https://arxiv.org/abs/2602.19024">Towards Calibrating Prompt Tuning of Vision-Language Models</a></h3>
+            <p class="pc-authors">Ashshak Sharifdeen, Fahad Shamshad, Muhammad Akhtar Munir, <b class="me">Abhishek Basu</b>, Mohamed Insaf Ismithdeen, Jeyapriyan Jeyamohan, Chathurika Sewwandi Silva, Karthik Nandakumar, Muhammad Haris Khan</p>
+            <p class="pc-tldr">Two regularizers, on logit margins and on text embeddings, calibrate prompt-tuned CLIP while preserving its embedding geometry.</p>
+            <div class="pc-actions"><a class="act" href="https://arxiv.org/abs/2602.19024"><svg><use href="#i-doc"/></svg>arXiv</a><a class="act" href="https://arxiv.org/pdf/2602.19024"><svg><use href="#i-pdf"/></svg>PDF</a><a class="act" href="https://github.com/ashshaksharifdeen/TCPT"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+          </div>
+          <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@inproceedings{sharifdeen2026towards,
+  title     = {Towards Calibrating Prompt Tuning of Vision-Language Models},
+  author    = {Sharifdeen, Ashshak and Shamshad, Fahad and Munir, Muhammad Akhtar and Basu, Abhishek and Ismithdeen, Mohamed Insaf and Jeyamohan, Jeyapriyan and Silva, Chathurika Sewwandi and Nandakumar, Karthik and Khan, Muhammad Haris},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026}
+}</code></pre></div></div>
+        </article>
+        <article class="pc" data-type="pre" data-topic="safety">
+          <a class="pc-thumb" href="https://arxiv.org/abs/2605.18719" tabindex="-1" aria-hidden="true"><img src="assets/img/papers/safediffusion-r1.jpg" alt="" loading="lazy"></a>
+          <div class="pc-body">
+            <div class="pc-meta"><span class="pill pre">Preprint</span></div>
+            <h3 class="pc-title"><a href="https://arxiv.org/abs/2605.18719">SafeDiffusion-R1: Online Reward Steering for Safe Diffusion Post-Training</a></h3>
+            <p class="pc-authors">Komal Kumar, Ankan Deria, <b class="me">Abhishek Basu</b>, Fahad Shamshad, Hisham Cholakkal, Karthik Nandakumar</p>
+            <p class="pc-tldr">Online GRPO post-training with a CLIP steering reward removes unsafe content from diffusion models without paired safety data.</p>
+            <div class="pc-actions"><a class="act" href="https://arxiv.org/abs/2605.18719"><svg><use href="#i-doc"/></svg>arXiv</a><a class="act" href="https://arxiv.org/pdf/2605.18719"><svg><use href="#i-pdf"/></svg>PDF</a><a class="act" href="https://github.com/MAXNORM8650/SafeDiffusion-R1"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+          </div>
+          <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@article{kumar2026safediffusion,
+  title     = {SafeDiffusion-R1: Online Reward Steering for Safe Diffusion Post-Training},
+  author    = {Kumar, Komal and Deria, Ankan and Basu, Abhishek and Shamshad, Fahad and Cholakkal, Hisham and Nandakumar, Karthik},
+  journal   = {arXiv preprint arXiv:2605.18719},
+  year      = {2026}
+}</code></pre></div></div>
+        </article>
+        <article class="pc" data-type="conf" data-topic="calib">
+          <a class="pc-thumb" href="https://arxiv.org/abs/2509.15226" tabindex="-1" aria-hidden="true"><img src="assets/img/papers/calibprompt.jpg" alt="" loading="lazy"></a>
+          <div class="pc-body">
+            <div class="pc-meta"><span class="pill other">BMVC'25</span><span class="pill award">Best Poster Award</span></div>
+            <h3 class="pc-title"><a href="https://arxiv.org/abs/2509.15226">CalibPrompt: Calibration-Aware Prompt Learning for Medical Vision-Language Models</a></h3>
+            <p class="pc-authors"><b class="me">Abhishek Basu</b>, Fahad Shamshad, Ashshak Sharifdeen, Karthik Nandakumar, Muhammad Haris Khan</p>
+            <p class="pc-tldr">The first framework to calibrate medical vision-language models during prompt tuning, with calibration objectives that work under scarce labels.</p>
+            <div class="pc-actions"><a class="act" href="https://arxiv.org/abs/2509.15226"><svg><use href="#i-doc"/></svg>arXiv</a><a class="act" href="https://arxiv.org/pdf/2509.15226"><svg><use href="#i-pdf"/></svg>PDF</a><a class="act" href="https://github.com/iabh1shekbasu/CalibPrompt"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+          </div>
+          <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@inproceedings{basu2025calibprompt,
+  title     = {CalibPrompt: Calibration-Aware Prompt Learning for Medical Vision-Language Models},
+  author    = {Basu, Abhishek and Shamshad, Fahad and Sharifdeen, Ashshak and Nandakumar, Karthik and Khan, Muhammad Haris},
+  booktitle = {British Machine Vision Conference (BMVC)},
+  year      = {2025}
+}</code></pre></div></div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -146,18 +219,20 @@
   </footer>
 
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var items = Array.prototype.slice.call(document.querySelectorAll('.news-container .news'));
+    (function () {
       var link = document.getElementById('see-all-link');
-      var max = 5, expanded = false;
+      var more = document.getElementById('news-more');
+      var inner = more.firstElementChild;
+      var open = false;
       function apply() {
-        items.forEach(function (el, i) { el.classList.toggle('hidden', !expanded && i >= max); });
-        link.textContent = expanded ? '(show less)' : '(see all)';
-        window.dispatchEvent(new Event('resize'));
+        more.classList.toggle('open', open);
+        if (open) inner.removeAttribute('inert'); else inner.setAttribute('inert', '');
+        link.setAttribute('aria-expanded', String(open));
+        link.innerHTML = open ? '(show&nbsp;less)' : '(see&nbsp;all)';
       }
-      link.addEventListener('click', function () { expanded = !expanded; apply(); });
+      link.addEventListener('click', function () { open = !open; apply(); });
       apply();
-    });
+    })();
   </script>
 </body>
 </html>

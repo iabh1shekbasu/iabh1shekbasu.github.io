@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Publications – Abhishek Basu</title>
-  <meta name="description" content="Publications of Abhishek Basu, Ph.D. student in Computer Vision at MBZUAI.">
+  <meta name="description" content="Publications of Abhishek Basu, PhD student in Computer Vision at MBZUAI.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FAF9F6">
   <link rel="canonical" href="https://abasu.ai/publications.html">
   <link rel="icon" href="favicon.ico?v=2" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
@@ -12,10 +14,19 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/pubs.js" defer></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5v6h4v-2M9 13c0 2-1 3.5-3 4M19 7h-4v6h4v-2M19 13c0 2-1 3.5-3 4"/></symbol>
+    <symbol id="i-img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9.5" r="1.4"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-2"/><path d="M6 14h12v7H6z"/></symbol>
+  </svg>
   <nav>
     <div class="main-container">
       <a class="brand" href="index.html"><img src="assets/img/mark.png" width="22" height="22" alt="">Abhishek Basu</a>
@@ -26,118 +37,203 @@
       </div>
     </div>
   </nav>
-
+  <div class="main-container page-head">
+    <h1>Publications</h1>
+    <p><strong>Underlined bold</strong> marks me. * marks equal first-author contribution. The full list is on <a href="https://scholar.google.com/citations?user=SG3BWMoAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+    <div class="filters" role="group" aria-label="Filter publications">
+      <div class="filter-row"><span class="lbl">Type</span><button type="button" class="chip" data-kind="type" data-value="all" aria-pressed="true">All <span class="n"></span></button><button type="button" class="chip" data-kind="type" data-value="conf" aria-pressed="false">Conferences <span class="n"></span></button><button type="button" class="chip" data-kind="type" data-value="pre" aria-pressed="false">Preprints <span class="n"></span></button></div>
+      <div class="filter-row"><span class="lbl">Topic</span><button type="button" class="chip" data-kind="topic" data-value="agents" aria-pressed="false">Agents &amp; Reasoning <span class="n"></span></button><button type="button" class="chip" data-kind="topic" data-value="safety" aria-pressed="false">Safety &amp; Privacy <span class="n"></span></button><button type="button" class="chip" data-kind="topic" data-value="calib" aria-pressed="false">Calibration &amp; Medical <span class="n"></span></button></div>
+    </div>
+  </div>
   <section id="publications">
     <div class="main-container">
-      <h2>Publications</h2>
-      <div class="venue-summary">
-        <span class="venue-summary-label">Publications by venue:</span>
-        <span class="venue">CVPR ×1</span>
-        <span class="venue">BMVC ×1</span>
-        <span class="venue">MLHC ×1</span>
-        <span class="venue">ACM CSUR ×1</span>
-        <span class="venue">PLOS One ×1</span>
-        <span class="venue">NCA ×1</span>
-        <span class="venue">NeurIPS-W ×1</span>
-        <span class="venue">APAMCS ×1</span>
+      <div class="year-group">
+        <h2 class="year-head">2026 <span class="n">4 papers</span></h2>
+        <div class="pubs">
+          <article class="pc" data-type="pre" data-topic="safety">
+            <a class="pc-thumb" href="https://arxiv.org/abs/2610.01944" tabindex="-1" aria-hidden="true"><img src="assets/img/papers/anti-persona.jpg" alt="" loading="lazy"></a>
+            <div class="pc-body">
+              <div class="pc-meta"><span class="pill pre">Preprint</span></div>
+              <h3 class="pc-title"><a href="https://arxiv.org/abs/2610.01944">Anti-Persona: Protecting Images from Personalized Vision-Language Models</a></h3>
+              <p class="pc-authors"><b class="me">Abhishek Basu</b>*, Fahad Shamshad*, Karthik Nandakumar</p>
+              <p class="pc-tldr">An image-level defense that perturbs photos so personalized vision-language models cannot bind or recognise a person’s identity.</p>
+              <div class="pc-actions"><a class="act" href="https://arxiv.org/abs/2610.01944"><svg><use href="#i-doc"/></svg>arXiv</a><a class="act" href="https://arxiv.org/pdf/2610.01944"><svg><use href="#i-pdf"/></svg>PDF</a><a class="act" href="https://github.com/iabh1shekbasu/anti-persona"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+            </div>
+            <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@article{basu2026antipersona,
+  title     = {Anti-Persona: Protecting Images from Personalized Vision-Language Models},
+  author    = {Basu, Abhishek and Shamshad, Fahad and Nandakumar, Karthik},
+  journal   = {arXiv preprint arXiv:2610.01944},
+  year      = {2026}
+}</code></pre></div></div>
+          </article>
+          <article class="pc" data-type="conf" data-topic="calib">
+            <a class="pc-thumb" href="https://arxiv.org/abs/2602.19024" tabindex="-1" aria-hidden="true"><img src="assets/img/papers/tcpt.jpg" alt="" loading="lazy"></a>
+            <div class="pc-body">
+              <div class="pc-meta"><span class="pill top">CVPR'26</span></div>
+              <h3 class="pc-title"><a href="https://arxiv.org/abs/2602.19024">Towards Calibrating Prompt Tuning of Vision-Language Models</a></h3>
+              <p class="pc-authors">Ashshak Sharifdeen, Fahad Shamshad, Muhammad Akhtar Munir, <b class="me">Abhishek Basu</b>, Mohamed Insaf Ismithdeen, Jeyapriyan Jeyamohan, Chathurika Sewwandi Silva, Karthik Nandakumar, Muhammad Haris Khan</p>
+              <p class="pc-tldr">Two regularizers, on logit margins and on text embeddings, calibrate prompt-tuned CLIP while preserving its embedding geometry.</p>
+              <div class="pc-actions"><a class="act" href="https://arxiv.org/abs/2602.19024"><svg><use href="#i-doc"/></svg>arXiv</a><a class="act" href="https://arxiv.org/pdf/2602.19024"><svg><use href="#i-pdf"/></svg>PDF</a><a class="act" href="https://github.com/ashshaksharifdeen/TCPT"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+            </div>
+            <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@inproceedings{sharifdeen2026towards,
+  title     = {Towards Calibrating Prompt Tuning of Vision-Language Models},
+  author    = {Sharifdeen, Ashshak and Shamshad, Fahad and Munir, Muhammad Akhtar and Basu, Abhishek and Ismithdeen, Mohamed Insaf and Jeyamohan, Jeyapriyan and Silva, Chathurika Sewwandi and Nandakumar, Karthik and Khan, Muhammad Haris},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026}
+}</code></pre></div></div>
+          </article>
+          <article class="pc" data-type="pre" data-topic="safety">
+            <a class="pc-thumb" href="https://arxiv.org/abs/2605.18719" tabindex="-1" aria-hidden="true"><img src="assets/img/papers/safediffusion-r1.jpg" alt="" loading="lazy"></a>
+            <div class="pc-body">
+              <div class="pc-meta"><span class="pill pre">Preprint</span></div>
+              <h3 class="pc-title"><a href="https://arxiv.org/abs/2605.18719">SafeDiffusion-R1: Online Reward Steering for Safe Diffusion Post-Training</a></h3>
+              <p class="pc-authors">Komal Kumar, Ankan Deria, <b class="me">Abhishek Basu</b>, Fahad Shamshad, Hisham Cholakkal, Karthik Nandakumar</p>
+              <p class="pc-tldr">Online GRPO post-training with a CLIP steering reward removes unsafe content from diffusion models without paired safety data.</p>
+              <div class="pc-actions"><a class="act" href="https://arxiv.org/abs/2605.18719"><svg><use href="#i-doc"/></svg>arXiv</a><a class="act" href="https://arxiv.org/pdf/2605.18719"><svg><use href="#i-pdf"/></svg>PDF</a><a class="act" href="https://github.com/MAXNORM8650/SafeDiffusion-R1"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+            </div>
+            <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@article{kumar2026safediffusion,
+  title     = {SafeDiffusion-R1: Online Reward Steering for Safe Diffusion Post-Training},
+  author    = {Kumar, Komal and Deria, Ankan and Basu, Abhishek and Shamshad, Fahad and Cholakkal, Hisham and Nandakumar, Karthik},
+  journal   = {arXiv preprint arXiv:2605.18719},
+  year      = {2026}
+}</code></pre></div></div>
+          </article>
+          <article class="pc" data-type="journal" data-topic="calib">
+            <a class="pc-thumb ph" href="https://dl.acm.org/doi/10.1145/3797901" tabindex="-1" aria-hidden="true"><svg><use href="#i-img"/></svg><span>ACM Computing Surveys</span></a>
+            <div class="pc-body">
+              <div class="pc-meta"><span class="pill other">ACM CSUR'26</span></div>
+              <h3 class="pc-title"><a href="https://dl.acm.org/doi/10.1145/3797901">From Pixels to Prognosis: A Comprehensive Review of Classical and Modern Approaches of Lung Nodule Segmentation for Improved Lung Cancer Diagnosis</a></h3>
+              <p class="pc-authors">Arup Sau, Nandita Gautam, <b class="me">Abhishek Basu</b>, Ram Sarkar</p>
+              <p class="pc-tldr">A review of classical and modern approaches to lung nodule segmentation for lung cancer diagnosis.</p>
+              <div class="pc-actions"><a class="act" href="https://dl.acm.org/doi/10.1145/3797901"><svg><use href="#i-doc"/></svg>Paper</a><a class="act" href="https://github.com/iabh1shekbasu/awesome-lung-cancer-segmentation-medical-imaging"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+            </div>
+            <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@article{sau2026pixels,
+  title     = {From Pixels to Prognosis: A Comprehensive Review of Classical and Modern Approaches of Lung Nodule Segmentation for Improved Lung Cancer Diagnosis},
+  author    = {Sau, Arup and Gautam, Nandita and Basu, Abhishek and Sarkar, Ram},
+  journal   = {ACM Computing Surveys},
+  doi       = {10.1145/3797901},
+  year      = {2026}
+}</code></pre></div></div>
+          </article>
+        </div>
       </div>
-      <p class="pub-legend small"><strong>Bold</strong> marks me. * marks equal first-author contribution. The full list is on <a href="https://scholar.google.com/citations?user=SG3BWMoAAAAJ&amp;hl=en">Google Scholar</a>.</p>
-
-      <table class="pub-table">
-        <tr>
-          <td class="year">2026</td>
-          <td class="pub-thumb"><a href="https://arxiv.org/abs/2610.01944"><img src="assets/img/papers/anti-persona.jpg" alt="" loading="lazy"></a></td>
-          <td class="details">
-            <div class="title-row"><span class="title">Anti-Persona: Protecting Images from Personalized Vision-Language Models</span><span class="link-tags"><a href="https://arxiv.org/abs/2610.01944">[arxiv]</a><a href="https://github.com/iabh1shekbasu/anti-persona">[code]</a></span></div>
-            <div class="authors"><strong>Abhishek Basu*</strong>, Fahad Shamshad*, Karthik Nandakumar</div>
-            <span class="pub-venue">Under review, arXiv 2026</span>
-          </td>
-        </tr>
-        <tr>
-          <td class="year"></td>
-          <td class="pub-thumb"><a href="https://arxiv.org/abs/2602.19024"><img src="assets/img/papers/tcpt.jpg" alt="" loading="lazy"></a></td>
-          <td class="details">
-            <div class="title-row"><span class="title">Towards Calibrating Prompt Tuning of Vision-Language Models</span><span class="link-tags"><a href="https://arxiv.org/abs/2602.19024">[arxiv]</a><a href="https://github.com/ashshaksharifdeen/TCPT">[code]</a></span></div>
-            <div class="authors">Ashshak Sharifdeen, Fahad Shamshad, Muhammad Akhtar Munir, <strong>Abhishek Basu</strong>, Mohamed Insaf Ismithdeen, Jeyapriyan Jeyamohan, Chathurika Sewwandi Silva, Karthik Nandakumar, Muhammad Haris Khan</div>
-            <span class="pub-venue">CVPR 2026</span>
-          </td>
-        </tr>
-        <tr>
-          <td class="year"></td>
-          <td class="pub-thumb"><a href="https://arxiv.org/abs/2605.18719"><img src="assets/img/papers/safediffusion-r1.jpg" alt="" loading="lazy"></a></td>
-          <td class="details">
-            <div class="title-row"><span class="title">SafeDiffusion-R1: Online Reward Steering for Safe Diffusion Post-Training</span><span class="link-tags"><a href="https://arxiv.org/abs/2605.18719">[arxiv]</a><a href="https://github.com/MAXNORM8650/SafeDiffusion-R1">[code]</a></span></div>
-            <div class="authors">Komal Kumar, Ankan Deria, <strong>Abhishek Basu</strong>, Fahad Shamshad, Hisham Cholakkal, Karthik Nandakumar</div>
-            <span class="pub-venue">Under review, arXiv 2026</span>
-          </td>
-        </tr>
-        <tr>
-          <td class="year"></td>
-          <td class="pub-thumb"><a href="https://dl.acm.org/doi/10.1145/3797901"><span class="tile">ACM Computing Surveys</span></a></td>
-          <td class="details">
-            <div class="title-row"><span class="title">From Pixels to Prognosis: A Comprehensive Review of Classical and Modern Approaches of Lung Nodule Segmentation for Improved Lung Cancer Diagnosis</span><span class="link-tags"><a href="https://dl.acm.org/doi/10.1145/3797901">[paper]</a><a href="https://github.com/iabh1shekbasu/awesome-lung-cancer-segmentation-medical-imaging">[code]</a></span></div>
-            <div class="authors">Arup Sau, Nandita Gautam, <strong>Abhishek Basu</strong>, Ram Sarkar</div>
-            <span class="pub-venue">ACM Computing Surveys 2026</span>
-          </td>
-        </tr>
-        <tr>
-          <td class="year">2025</td>
-          <td class="pub-thumb"><a href="https://arxiv.org/abs/2509.15226"><img src="assets/img/papers/calibprompt.jpg" alt="" loading="lazy"></a></td>
-          <td class="details">
-            <div class="title-row"><span class="title">CalibPrompt: Calibration-Aware Prompt Learning for Medical Vision-Language Models</span><span class="link-tags"><a href="https://arxiv.org/abs/2509.15226">[arxiv]</a><a href="https://github.com/iabh1shekbasu/CalibPrompt">[code]</a></span></div>
-            <div class="authors"><strong>Abhishek Basu</strong>, Fahad Shamshad, Ashshak Sharifdeen, Karthik Nandakumar, Muhammad Haris Khan</div>
-            <span class="pub-venue">BMVC 2025 <span class="venue">Best Poster, MBZUAI Research Symposium</span></span>
-          </td>
-        </tr>
-        <tr>
-          <td class="year"></td>
-          <td class="pub-thumb"><a href="https://neurips.cc/virtual/2025/129995"><span class="tile">NeurIPS 2025 Workshop</span></a></td>
-          <td class="details">
-            <div class="title-row"><span class="title">S<sup>3</sup> Bench: A Comprehensive Study of Multimodal LLMs for Scientific Discovery with Benchmarking</span><span class="link-tags"><a href="https://neurips.cc/virtual/2025/129995">[paper]</a><a href="https://github.com/yanliang3612/Awesome-MLLMs-for-Science">[code]</a></span></div>
-            <div class="authors">Liang Yan, Xu Jiang, Jian Ma, Yuhang Liu, Tian Bian, Qichao Wang, <strong>Abhishek Basu</strong>, Yu Rong, Tingyang Xu, Pengcheng Wu, Le Song, Imran Razzak, Junchi Yan, Zengfeng Huang, Yutong Xie</div>
-            <span class="pub-venue">NeurIPS 2025 Workshop on VLM4RWD</span>
-          </td>
-        </tr>
-        <tr>
-          <td class="year">2024</td>
-          <td class="pub-thumb"><a href="https://arxiv.org/abs/2408.11493"><img src="assets/img/papers/xdt-cxr.jpg" alt="" loading="lazy"></a></td>
-          <td class="details">
-            <div class="title-row"><span class="title">XDT-CXR: Investigating Cross-Disease Transferability in Zero-Shot Binary Classification of Chest X-Rays</span><span class="link-tags"><a href="https://arxiv.org/abs/2408.11493">[arxiv]</a><a href="https://github.com/rumaima/xdt_cxr">[code]</a></span></div>
-            <div class="authors">Umaima Rahman, <strong>Abhishek Basu</strong>, Muhammad Uzair Khattak, Aniq Ur Rahman</div>
-            <span class="pub-venue">Machine Learning for Healthcare (MLHC) 2024</span>
-          </td>
-        </tr>
-        <tr>
-          <td class="year"></td>
-          <td class="pub-thumb"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0298527"><img src="assets/img/papers/menet.jpg" alt="" loading="lazy"></a></td>
-          <td class="details">
-            <div class="title-row"><span class="title">MENet: A Mitscherlich Function-Based Ensemble of CNN Models to Classify Lung Cancer Using CT Scans</span><span class="link-tags"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0298527">[paper]</a><a href="https://github.com/SuryaMajumder/MENet-A-Mitscherlich-Function-based-Ensemble-of-CNN-Models-to-Classify-Lung-Cancer-using-CT-Scans">[code]</a></span></div>
-            <div class="authors">Surya Majumdar*, Nandita Gautam*, <strong>Abhishek Basu*</strong>, Arup Sau*, Zong Woo Geem, Ram Sarkar</div>
-            <span class="pub-venue">PLOS One 2024</span>
-          </td>
-        </tr>
-        <tr>
-          <td class="year"></td>
-          <td class="pub-thumb"><a href="https://link.springer.com/article/10.1007/s00521-023-09130-7"><span class="tile">Neural Computing and Applications</span></a></td>
-          <td class="details">
-            <div class="title-row"><span class="title">Lung Cancer Detection from Thoracic CT Scans Using an Ensemble of Deep Learning Models</span><span class="link-tags"><a href="https://link.springer.com/article/10.1007/s00521-023-09130-7">[paper]</a><a href="https://github.com/iabh1shekbasu/LungCancerDetectionEnsemble">[code]</a></span></div>
-            <div class="authors">Nandita Gautam*, <strong>Abhishek Basu*</strong>, Ram Sarkar</div>
-            <span class="pub-venue">Neural Computing and Applications 2024</span>
-          </td>
-        </tr>
-        <tr>
-          <td class="year">2022</td>
-          <td class="pub-thumb"><a href="https://link.springer.com/chapter/10.1007/978-3-031-34127-4_44"><img src="assets/img/papers/apamcs.jpg" alt="" loading="lazy"></a></td>
-          <td class="details">
-            <div class="title-row"><span class="title">An Ensemble of UNet Frameworks for Lung Nodule Segmentation</span><span class="link-tags"><a href="https://link.springer.com/chapter/10.1007/978-3-031-34127-4_44">[paper]</a><a href="https://github.com/iabh1shekbasu/LungNoduleSegmentationUnetEnsemble">[code]</a></span></div>
-            <div class="authors">Nandita Gautam, <strong>Abhishek Basu</strong>, Dmitry Kaplun, Ram Sarkar</div>
-            <span class="pub-venue">APAMCS 2022 <span class="venue">Oral Presentation</span></span>
-          </td>
-        </tr>
-      </table>
+      <div class="year-group">
+        <h2 class="year-head">2025 <span class="n">2 papers</span></h2>
+        <div class="pubs">
+          <article class="pc" data-type="conf" data-topic="calib">
+            <a class="pc-thumb" href="https://arxiv.org/abs/2509.15226" tabindex="-1" aria-hidden="true"><img src="assets/img/papers/calibprompt.jpg" alt="" loading="lazy"></a>
+            <div class="pc-body">
+              <div class="pc-meta"><span class="pill other">BMVC'25</span><span class="pill award">Best Poster Award</span></div>
+              <h3 class="pc-title"><a href="https://arxiv.org/abs/2509.15226">CalibPrompt: Calibration-Aware Prompt Learning for Medical Vision-Language Models</a></h3>
+              <p class="pc-authors"><b class="me">Abhishek Basu</b>, Fahad Shamshad, Ashshak Sharifdeen, Karthik Nandakumar, Muhammad Haris Khan</p>
+              <p class="pc-tldr">The first framework to calibrate medical vision-language models during prompt tuning, with calibration objectives that work under scarce labels.</p>
+              <div class="pc-actions"><a class="act" href="https://arxiv.org/abs/2509.15226"><svg><use href="#i-doc"/></svg>arXiv</a><a class="act" href="https://arxiv.org/pdf/2509.15226"><svg><use href="#i-pdf"/></svg>PDF</a><a class="act" href="https://github.com/iabh1shekbasu/CalibPrompt"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+            </div>
+            <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@inproceedings{basu2025calibprompt,
+  title     = {CalibPrompt: Calibration-Aware Prompt Learning for Medical Vision-Language Models},
+  author    = {Basu, Abhishek and Shamshad, Fahad and Sharifdeen, Ashshak and Nandakumar, Karthik and Khan, Muhammad Haris},
+  booktitle = {British Machine Vision Conference (BMVC)},
+  year      = {2025}
+}</code></pre></div></div>
+          </article>
+          <article class="pc" data-type="workshop" data-topic="agents">
+            <a class="pc-thumb ph" href="https://neurips.cc/virtual/2025/129995" tabindex="-1" aria-hidden="true"><svg><use href="#i-img"/></svg><span>NeurIPS 2025 Workshop</span></a>
+            <div class="pc-body">
+              <div class="pc-meta"><span class="pill other">NeurIPS-W'25</span></div>
+              <h3 class="pc-title"><a href="https://neurips.cc/virtual/2025/129995">S<sup>3</sup> Bench: A Comprehensive Study of Multimodal LLMs for Scientific Discovery with Benchmarking</a></h3>
+              <p class="pc-authors">Liang Yan, Xu Jiang, Jian Ma, Yuhang Liu, Tian Bian, Qichao Wang, <b class="me">Abhishek Basu</b>, Yu Rong, Tingyang Xu, Pengcheng Wu, Le Song, Imran Razzak, Junchi Yan, Zengfeng Huang, Yutong Xie</p>
+              <p class="pc-tldr">A study and benchmark of multimodal LLMs for scientific discovery.</p>
+              <div class="pc-actions"><a class="act" href="https://neurips.cc/virtual/2025/129995"><svg><use href="#i-doc"/></svg>Paper</a><a class="act" href="https://github.com/yanliang3612/Awesome-MLLMs-for-Science"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+            </div>
+            <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@inproceedings{yan2025s3bench,
+  title     = {S$^3$ Bench: A Comprehensive Study of Multimodal LLMs for Scientific Discovery with Benchmarking},
+  author    = {Yan, Liang and Jiang, Xu and Ma, Jian and Liu, Yuhang and Bian, Tian and Wang, Qichao and Basu, Abhishek and Rong, Yu and Xu, Tingyang and Wu, Pengcheng and Song, Le and Razzak, Imran and Yan, Junchi and Huang, Zengfeng and Xie, Yutong},
+  booktitle = {NeurIPS 2025 Workshop on VLM4RWD},
+  year      = {2025}
+}</code></pre></div></div>
+          </article>
+        </div>
+      </div>
+      <div class="year-group">
+        <h2 class="year-head">2024 <span class="n">3 papers</span></h2>
+        <div class="pubs">
+          <article class="pc" data-type="conf" data-topic="calib">
+            <a class="pc-thumb" href="https://arxiv.org/abs/2408.11493" tabindex="-1" aria-hidden="true"><img src="assets/img/papers/xdt-cxr.jpg" alt="" loading="lazy"></a>
+            <div class="pc-body">
+              <div class="pc-meta"><span class="pill other">MLHC'24</span></div>
+              <h3 class="pc-title"><a href="https://arxiv.org/abs/2408.11493">XDT-CXR: Investigating Cross-Disease Transferability in Zero-Shot Binary Classification of Chest X-Rays</a></h3>
+              <p class="pc-authors">Umaima Rahman, <b class="me">Abhishek Basu</b>, Muhammad Uzair Khattak, Aniq Ur Rahman</p>
+              <p class="pc-tldr">Tests whether a classifier trained on one pulmonary disease can classify another, unseen disease zero-shot from chest X-rays.</p>
+              <div class="pc-actions"><a class="act" href="https://arxiv.org/abs/2408.11493"><svg><use href="#i-doc"/></svg>arXiv</a><a class="act" href="https://arxiv.org/pdf/2408.11493"><svg><use href="#i-pdf"/></svg>PDF</a><a class="act" href="https://github.com/rumaima/xdt_cxr"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+            </div>
+            <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@inproceedings{rahman2024xdtcxr,
+  title     = {XDT-CXR: Investigating Cross-Disease Transferability in Zero-Shot Binary Classification of Chest X-Rays},
+  author    = {Rahman, Umaima and Basu, Abhishek and Khattak, Muhammad Uzair and Rahman, Aniq Ur},
+  booktitle = {Machine Learning for Healthcare Conference (MLHC)},
+  year      = {2024}
+}</code></pre></div></div>
+          </article>
+          <article class="pc" data-type="journal" data-topic="calib">
+            <a class="pc-thumb" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0298527" tabindex="-1" aria-hidden="true"><img src="assets/img/papers/menet.jpg" alt="" loading="lazy"></a>
+            <div class="pc-body">
+              <div class="pc-meta"><span class="pill other">PLOS One'24</span></div>
+              <h3 class="pc-title"><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0298527">MENet: A Mitscherlich Function-Based Ensemble of CNN Models to Classify Lung Cancer Using CT Scans</a></h3>
+              <p class="pc-authors">Surya Majumdar*, Nandita Gautam*, <b class="me">Abhishek Basu</b>*, Arup Sau*, Zong Woo Geem, Ram Sarkar</p>
+              <p class="pc-tldr">An ensemble of CNN models combined through a Mitscherlich function to classify lung cancer from CT scans.</p>
+              <div class="pc-actions"><a class="act" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0298527"><svg><use href="#i-doc"/></svg>Paper</a><a class="act" href="https://github.com/SuryaMajumder/MENet-A-Mitscherlich-Function-based-Ensemble-of-CNN-Models-to-Classify-Lung-Cancer-using-CT-Scans"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+            </div>
+            <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@article{majumdar2024menet,
+  title     = {MENet: A Mitscherlich Function-Based Ensemble of CNN Models to Classify Lung Cancer Using CT Scans},
+  author    = {Majumdar, Surya and Gautam, Nandita and Basu, Abhishek and Sau, Arup and Geem, Zong Woo and Sarkar, Ram},
+  journal   = {PLOS ONE},
+  doi       = {10.1371/journal.pone.0298527},
+  year      = {2024}
+}</code></pre></div></div>
+          </article>
+          <article class="pc" data-type="journal" data-topic="calib">
+            <a class="pc-thumb ph" href="https://link.springer.com/article/10.1007/s00521-023-09130-7" tabindex="-1" aria-hidden="true"><svg><use href="#i-img"/></svg><span>Neural Computing and Applications</span></a>
+            <div class="pc-body">
+              <div class="pc-meta"><span class="pill other">NCA'24</span></div>
+              <h3 class="pc-title"><a href="https://link.springer.com/article/10.1007/s00521-023-09130-7">Lung Cancer Detection from Thoracic CT Scans Using an Ensemble of Deep Learning Models</a></h3>
+              <p class="pc-authors">Nandita Gautam*, <b class="me">Abhishek Basu</b>*, Ram Sarkar</p>
+              <p class="pc-tldr">An ensemble of deep learning models for detecting lung cancer from thoracic CT scans.</p>
+              <div class="pc-actions"><a class="act" href="https://link.springer.com/article/10.1007/s00521-023-09130-7"><svg><use href="#i-doc"/></svg>Paper</a><a class="act" href="https://github.com/iabh1shekbasu/LungCancerDetectionEnsemble"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+            </div>
+            <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@article{gautam2024lung,
+  title     = {Lung Cancer Detection from Thoracic CT Scans Using an Ensemble of Deep Learning Models},
+  author    = {Gautam, Nandita and Basu, Abhishek and Sarkar, Ram},
+  journal   = {Neural Computing and Applications},
+  doi       = {10.1007/s00521-023-09130-7},
+  year      = {2024}
+}</code></pre></div></div>
+          </article>
+        </div>
+      </div>
+      <div class="year-group">
+        <h2 class="year-head">2022 <span class="n">1 paper</span></h2>
+        <div class="pubs">
+          <article class="pc" data-type="conf" data-topic="calib">
+            <a class="pc-thumb" href="https://link.springer.com/chapter/10.1007/978-3-031-34127-4_44" tabindex="-1" aria-hidden="true"><img src="assets/img/papers/apamcs.jpg" alt="" loading="lazy"></a>
+            <div class="pc-body">
+              <div class="pc-meta"><span class="pill other">APAMCS'22</span><span class="pill award">Oral</span></div>
+              <h3 class="pc-title"><a href="https://link.springer.com/chapter/10.1007/978-3-031-34127-4_44">An Ensemble of UNet Frameworks for Lung Nodule Segmentation</a></h3>
+              <p class="pc-authors">Nandita Gautam, <b class="me">Abhishek Basu</b>, Dmitry Kaplun, Ram Sarkar</p>
+              <p class="pc-tldr">An ensemble of UNet frameworks for segmenting lung nodules.</p>
+              <div class="pc-actions"><a class="act" href="https://link.springer.com/chapter/10.1007/978-3-031-34127-4_44"><svg><use href="#i-doc"/></svg>Paper</a><a class="act" href="https://github.com/iabh1shekbasu/LungNoduleSegmentationUnetEnsemble"><svg><use href="#i-code"/></svg>Code</a><button type="button" class="act bib-btn" aria-expanded="false"><svg><use href="#i-quote"/></svg>BibTeX</button></div>
+            </div>
+            <div class="bib"><div class="bib-inner"><button type="button" class="copy" tabindex="-1">Copy</button><pre><code>@inproceedings{gautam2022ensemble,
+  title     = {An Ensemble of UNet Frameworks for Lung Nodule Segmentation},
+  author    = {Gautam, Nandita and Basu, Abhishek and Kaplun, Dmitry and Sarkar, Ram},
+  booktitle = {International Conference on Actual Problems in Applied Mathematics and Computer Science (APAMCS)},
+  doi       = {10.1007/978-3-031-34127-4_44},
+  year      = {2022}
+}</code></pre></div></div>
+          </article>
+        </div>
+      </div>
+      <p class="empty">No publications match these filters.</p>
     </div>
   </section>
-
   <footer>
     <div class="main-container">Abhishek Basu – Last updated 2 December 2026</div>
   </footer>

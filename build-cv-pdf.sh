@@ -1,5 +1,8 @@
 #!/bin/bash
-# Renders cv.html to assets/pdfs/cv_abhishek_basu.pdf (A4) with headless Chrome.
+# Builds the CV files with headless Chrome:
+#   assets/pdfs/cv_abhishek_basu.pdf       full CV, from cv.html
+#   assets/pdfs/cv_one_page.pdf            one-page CV, from cv-one-page.html
+#   assets/pdfs/cv_one_page_preview.png    image of the one-page CV
 # Usage: ./build-cv-pdf.sh
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -10,15 +13,30 @@ if [[ ! -x "$CHROME" ]]; then
 fi
 [[ -n "$CHROME" && -x "$CHROME" ]] || { echo "Chrome not found. Set CHROME=/path/to/chrome" >&2; exit 1; }
 
-OUT="assets/pdfs/cv_abhishek_basu.pdf"
+OUT_DIR="assets/pdfs"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-mkdir -p "$(dirname "$OUT")"
-"$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
-  --virtual-time-budget=8000 --print-to-pdf="$TMP/cv.pdf" "file://$PWD/cv.html?print" 2>/dev/null
-[[ -s "$TMP/cv.pdf" ]] || { echo "PDF was not written" >&2; exit 1; }
+mkdir -p "$OUT_DIR"
+
 # Chrome flags its output as a download (quarantine). Copy the bytes into a
-# fresh file so the committed PDF carries no such flag.
-rm -f "$OUT"
-cat "$TMP/cv.pdf" > "$OUT"
-echo "Wrote $OUT"
+# fresh file so the committed files carry no such flag.
+place() { rm -f "$2"; cat "$1" > "$2"; echo "Wrote $2"; }
+
+# "?print" makes eml.js reveal the email address before printing. The time
+# budget lets web fonts finish loading first.
+pdf() {
+  "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
+    --virtual-time-budget=8000 --print-to-pdf="$TMP/$2" "file://$PWD/$1?print" 2>/dev/null
+  [[ -s "$TMP/$2" ]] || { echo "PDF was not written for $1" >&2; exit 1; }
+  place "$TMP/$2" "$OUT_DIR/$2"
+}
+
+pdf cv.html cv_abhishek_basu.pdf
+pdf cv-one-page.html cv_one_page.pdf
+
+# Preview image: the one-page sheet at A4 proportions (794 x 1123 CSS px, 2x).
+"$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
+  --virtual-time-budget=8000 --window-size=794,1123 \
+  --screenshot="$TMP/preview.png" "file://$PWD/cv-one-page.html?print&preview" 2>/dev/null
+[[ -s "$TMP/preview.png" ]] || { echo "Preview image was not written" >&2; exit 1; }
+place "$TMP/preview.png" "$OUT_DIR/cv_one_page_preview.png"
