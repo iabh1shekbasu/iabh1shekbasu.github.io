@@ -40,6 +40,37 @@
     document.body.removeChild(ta);
   }
 
+  /* ---- Figure lightbox ---- */
+  var box = null, lastFocus = null;
+  function closeBox() {
+    if (!box) return;
+    document.body.removeChild(box); box = null;
+    document.removeEventListener('keydown', onKey);
+    if (lastFocus) lastFocus.focus();
+  }
+  function onKey(e) { if (e.key === 'Escape' || e.key === 'Esc') closeBox(); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.pc-thumb.zoom');
+    if (!a) return;
+    e.preventDefault();
+    lastFocus = a;
+    box = document.createElement('div');
+    box.className = 'lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Figure');
+    var img = document.createElement('img');
+    img.src = a.getAttribute('href'); img.alt = '';
+    var close = document.createElement('button');
+    close.type = 'button'; close.className = 'lightbox-close';
+    close.setAttribute('aria-label', 'Close figure'); close.textContent = '\u00d7';
+    box.appendChild(img); box.appendChild(close);
+    box.addEventListener('click', function (ev) { if (ev.target !== img) closeBox(); });
+    document.body.appendChild(box);
+    document.addEventListener('keydown', onKey);
+    close.focus();
+  });
+
   /* ---- Filters (publications page only) ---- */
   var bar = document.querySelector('.filters');
   if (!bar) return;
@@ -89,6 +120,9 @@
     });
     if (empty) empty.classList.toggle('show', shown === 0);
   }
+
+  var reset = document.querySelector('.empty .reset');
+  if (reset) reset.addEventListener('click', function () { state.type = 'all'; state.topic = ''; apply(); });
 
   bar.addEventListener('click', function (e) {
     var chip = e.target.closest && e.target.closest('.chip');
