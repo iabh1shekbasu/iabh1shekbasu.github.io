@@ -41,10 +41,14 @@
   <div class="cv-bar">
     <span class="note">Curriculum vitae</span>
     <div class="btns">
-      <a class="cv-btn primary" href="assets/pdfs/cv_one_page.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>1-Page CV (PDF)</a>
-      <a class="cv-btn" href="assets/pdfs/cv_full.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>Full CV (PDF)</a>
+      <div class="seg" role="group" aria-label="CV version">
+        <button type="button" data-view="full" aria-pressed="true">Full CV</button>
+        <button type="button" data-view="one-page" aria-pressed="false">1-Page CV</button>
+      </div>
+      <a class="cv-btn primary" id="cv-download" href="assets/pdfs/cv_full.pdf" download><svg><use href="#i-pdf"/></svg>Download PDF</a>
     </div>
   </div>
+  <div id="cv-full-view">
   <aside class="cv-toc" aria-label="CV sections"><a href="#interests">Interests</a><a href="#education">Education</a><a href="#publications">Publications</a><a href="#research-experience">Research</a><a href="#industry">Industry</a><a href="#honors">Awards</a><a href="#talks">Talks</a><a href="#teaching">Teaching</a><a href="#leadership">Leadership</a><a href="#skills">Skills</a></aside>
   <main class="sheet">
     <header class="cv-top">
@@ -167,8 +171,14 @@
       <div class="e"><div class="row"><span class="t">Tools<span class="n">: Git, Docker, Linux, Azure, VS Code, Visual Studio, PyCharm</span></span></div></div>
     </section>
   </main>
+  </div>
+  <div id="cv-onepage-view" hidden>
+    <a class="cv-paper" href="assets/pdfs/cv_one_page.pdf" target="_blank" rel="noopener"><img src="assets/pdfs/cv_one_page_preview.png" width="1489" height="2105" alt="One-page CV of Abhishek Basu"></a>
+    <p class="cap">One-page CV. Click to open full PDF.</p>
+  </div>
   <script>
     (function () {
+      // Contents rail: highlight the section in view
       var links = Array.prototype.slice.call(document.querySelectorAll('.cv-toc a'));
       var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
       function spy() {
@@ -177,6 +187,28 @@
         links.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
       }
       window.addEventListener('scroll', spy, { passive: true }); spy();
+
+      // Full / 1-Page toggle. Only one view is ever shown; the URL hash follows it.
+      var full = document.getElementById('cv-full-view');
+      var one = document.getElementById('cv-onepage-view');
+      var dl = document.getElementById('cv-download');
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.seg button'));
+      var FILES = { 'full': 'assets/pdfs/cv_full.pdf', 'one-page': 'assets/pdfs/cv_one_page.pdf' };
+      function show(view, setHash) {
+        var isOne = view === 'one-page';
+        full.hidden = isOne; one.hidden = !isOne;
+        dl.setAttribute('href', FILES[isOne ? 'one-page' : 'full']);
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === (isOne ? 'one-page' : 'full'))); });
+        if (setHash) {
+          var hash = isOne ? '#one-page' : '#full';
+          if (history.replaceState) history.replaceState(null, '', hash); else location.hash = hash;
+        }
+        if (!isOne) spy();
+      }
+      function fromHash() { show(location.hash === '#one-page' ? 'one-page' : 'full', false); }
+      buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-view'), true); }); });
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
     })();
   </script>
 </body>

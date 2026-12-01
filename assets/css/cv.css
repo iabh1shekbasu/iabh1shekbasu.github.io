@@ -1,13 +1,12 @@
-/* CV pages: a white A4 sheet on a warm gutter. Loaded after site.css, so it
-   uses the same fonts, colours and badge palette. Also styles the one-page
-   version (cv-one-page.html) through the .one modifier. */
+/* CV page: a white A4 sheet on a warm gutter. Loaded after site.css, so it
+   uses the same fonts, colours and badge palette. */
 
 html.cv-doc,html.cv-doc body{background:#EFEAE2;}
 
 /* ---------- action bar ---------- */
 .cv-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1rem;width:min(210mm,100% - 24px);margin:22px auto 12px;}
 .cv-bar .note{font-family:var(--mono);font-size:12.5px;color:var(--muted);}
-.cv-bar .btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-left:auto;}
+.cv-bar .btns{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-left:auto;}
 .cv-btn{
   display:inline-flex;align-items:center;gap:.45rem;padding:.48rem .95rem;border-radius:999px;border:1px solid var(--accent);
   background:var(--card);color:var(--accent);font-family:var(--sans);font-size:.84rem;font-weight:600;line-height:1.2;white-space:nowrap;
@@ -81,13 +80,18 @@ html.cv-doc,html.cv-doc body{background:#EFEAE2;}
 .p .ven{color:var(--muted);font-style:italic;}
 .p .lk{display:inline-flex;gap:7pt;margin-left:3pt;font-family:var(--mono);font-size:7.4pt;white-space:nowrap;}
 
-/* one-page preview card */
-.onepage{width:min(210mm,100% - 24px);margin:0 auto 56px;text-align:center;}
-.onepage h2{font-size:1.3rem;margin-bottom:1rem;}
-.preview{display:block;width:min(360px,100%);margin:0 auto;border:1px solid var(--card-border);border-radius:6px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(40,30,20,.08),0 10px 30px rgba(40,30,20,.14);transition:transform .2s ease,box-shadow .2s ease;}
-.preview:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(40,30,20,.08),0 18px 40px rgba(40,30,20,.2);}
-.preview img{display:block;width:100%;height:auto;}
-.onepage .cap{margin:.9rem 0 0;font-size:.84rem;color:var(--muted);}
+/* Full / 1-Page toggle */
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:#EFECE6;}
+.seg button{border:0;border-radius:999px;background:transparent;padding:.36rem .9rem;color:#5F5B55;font-family:var(--sans);font-size:.84rem;font-weight:500;line-height:1.3;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease,box-shadow .15s ease;}
+.seg button:hover{color:#2A2927;}
+.seg button[aria-pressed="true"]{background:#FFFFFF;color:#2A2927;font-weight:600;box-shadow:0 1px 2px rgba(42,41,39,.16);}
+
+/* one-page view: a picture of the one-page PDF */
+#cv-onepage-view{width:min(820px,100% - 24px);margin:0 auto 56px;text-align:center;}
+.cv-paper{display:block;border:1px solid var(--card-border);background:#fff;box-shadow:0 1px 2px rgba(40,30,20,.08),0 10px 34px rgba(40,30,20,.13);transition:box-shadow .2s ease;}
+.cv-paper:hover{box-shadow:0 2px 4px rgba(40,30,20,.08),0 16px 40px rgba(40,30,20,.18);}
+.cv-paper img{display:block;width:100%;height:auto;}
+#cv-onepage-view .cap{margin:.9rem 0 0;font-size:.84rem;color:var(--muted);}
 
 /* contents rail in the right margin on wide screens */
 .cv-toc{display:none;}
@@ -98,30 +102,11 @@ html.cv-doc,html.cv-doc body{background:#EFEAE2;}
   .cv-toc a.active{color:var(--ink);font-weight:600;border-left-color:var(--accent);}
 }
 
-/* ---------- one-page version ---------- */
-.sheet.one{--lw:74pt;--lg:10pt;--tw:58pt;--tg:7pt;padding:11mm 12mm;font-size:8.1pt;line-height:1.34;}
-.one .cv-top{margin-bottom:7pt;padding-bottom:6pt;}
-.one .cv-top h1{font-size:19pt;margin-bottom:2pt;}
-.one .cv-top .cv-role{font-size:8.8pt;}
-.one .cv-top .reach{font-size:8.1pt;margin-top:2pt;gap:0 10pt;}
-.one .cv-top .updated{display:none;}
-.one .s{margin-bottom:6pt;}
-.one .lab{font-size:8.8pt;}
-.one .lab::before{height:11px;}
-.one .e{margin-bottom:3pt;}
-.one .p{margin-bottom:3pt;}
-.one .row .d,.one .row .loc{font-size:7pt;}
-.one .pill{font-size:6.6pt;padding:0 4pt;}
-.one .p .k{display:none;}
-.one .bul{margin-top:.5pt;}
-.one .bul li{margin:.4pt 0;}
-
 /* ---------- small screens ---------- */
 @media screen and (max-width:640px){
   .cv-bar{margin-top:14px;}
-  .cv-bar .btns{margin-left:0;width:100%;}
-  .cv-btn{flex:1 1 auto;justify-content:center;}
-  .sheet,.sheet.one{--lw:0pt;--lg:0pt;padding:22px 18px;width:100%;border-left:0;border-right:0;margin-bottom:32px;}
+  .cv-bar .btns{margin-left:0;width:100%;justify-content:space-between;}
+  .sheet{--lw:0pt;--lg:0pt;padding:22px 18px;width:100%;border-left:0;border-right:0;margin-bottom:32px;}
   .lab{position:relative;left:0;width:auto;margin:0 0 5pt;padding-bottom:3pt;border-bottom:1px solid var(--border);font-size:11pt;}
   .row{flex-wrap:wrap;gap:0 12pt;}
   .pillars{grid-template-columns:1fr;}
@@ -133,15 +118,8 @@ html.cv-doc,html.cv-doc body{background:#EFEAE2;}
 @page{size:A4;margin:13mm 15mm;}
 @media print{
   html.cv-doc,html.cv-doc body{background:#fff;}
-  nav,.cv-bar,.cv-toc,.onepage,footer{display:none !important;}
+  nav,.cv-bar,.cv-toc,footer{display:none !important;}
   .sheet{width:auto;margin:0;padding:0;border:0;box-shadow:none;font-size:9pt;line-height:1.38;}
-  .sheet.one{padding:0;font-size:8.1pt;line-height:1.34;}
   .lab{break-after:avoid;}
   .sheet a{color:var(--accent);}
 }
-
-/* "?preview" mode (used by build-cv-pdf.sh for the preview image): show the
-   one-page sheet edge to edge, exactly as it prints. */
-html.preview-shot nav,html.preview-shot .cv-bar{display:none;}
-html.preview-shot,html.preview-shot body{background:#fff;}
-html.preview-shot .sheet.one{width:794px;max-width:none;min-height:1123px;margin:0;border:0;box-shadow:none;padding:9mm 11mm;}

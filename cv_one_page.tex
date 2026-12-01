@@ -1,19 +1,17 @@
-% Abhishek Basu: one-page academic CV.
+% Abhishek Basu: one-page academic CV (plain, single column).
 % Compile with pdflatex, xelatex or tectonic:  tectonic cv_one_page.tex
-% Output is copied to assets/pdfs/cv_one_page.pdf by build-cv-pdf.sh.
+% build-cv-pdf.sh copies the result to assets/pdfs/cv_one_page.pdf.
 \documentclass[10pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
 \usepackage{charter}
-\usepackage[top=0.5in,bottom=0.5in,left=0.55in,right=0.55in]{geometry}
+\usepackage[top=0.45in,bottom=0.45in,left=0.5in,right=0.5in]{geometry}
 \usepackage{xcolor}
 \usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
 
-\definecolor{ink}{HTML}{111111}
 \definecolor{navy}{HTML}{1A365D}
-\color{ink}
 \hypersetup{colorlinks=true,urlcolor=navy,linkcolor=navy,
   pdftitle={Abhishek Basu - Curriculum Vitae},pdfauthor={Abhishek Basu}}
 
@@ -21,19 +19,23 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \raggedbottom
-\linespread{0.97}
 
-% Section headings: small caps, navy, thin rule underneath.
-\titleformat{\section}{\color{navy}\normalsize\bfseries\scshape}{}{0em}{}[{\color{navy}\titlerule[0.5pt]}]
-\titlespacing*{\section}{0pt}{6.5pt}{3.5pt}
+% 9.5pt body text
+\renewcommand{\normalsize}{\fontsize{9.5pt}{11pt}\selectfont}
+\renewcommand{\small}{\fontsize{8.7pt}{10.6pt}\selectfont}
+\normalsize
 
-\setlist[itemize]{noitemsep,topsep=2pt,leftmargin=1.2em,label={\textbullet}}
-\setlist[enumerate]{noitemsep,topsep=2pt,leftmargin=1.6em,label={[\arabic*]}}
+% Section headings: bold small caps with one thin black rule underneath.
+\titleformat{\section}{\normalsize\bfseries\scshape}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{4.5pt}{3pt}
 
-% \entry{title}{date} then \sub{organisation}{place}
-\newcommand{\entry}[2]{\textbf{#1}\hfill{\small #2}\par}
-\newcommand{\sub}[2]{\textit{#1}\hfill{\small\textit{#2}}\par}
-\newcommand{\gap}{\vspace{2.5pt}}
+\setlist[itemize]{noitemsep,topsep=1.5pt,leftmargin=1.2em,label={\textbullet}}
+\setlist[enumerate]{itemsep=1pt,parsep=0pt,topsep=2pt,leftmargin=1.7em,label={[\arabic*]}}
+
+\newcommand{\entry}[2]{\textbf{#1}\hfill #2\par}
+\newcommand{\sub}[2]{\textit{#1}\hfill\textit{#2}\par}
+\newcommand{\award}[2]{#1\hfill #2\par}
+\newcommand{\gap}{\vspace{2pt}}
 \newcommand{\sep}{\enspace\textbullet\enspace}
 \newcommand{\me}{\textbf{Abhishek Basu}}
 
@@ -42,21 +44,22 @@
 \begin{center}
   {\LARGE\bfseries Abhishek Basu}\\[3pt]
   Ph.D. Student in Computer Vision\sep MBZUAI\sep Abu Dhabi, UAE\\[2pt]
-  {\small
   \href{mailto:Abhishek.Basu@mbzuai.ac.ae}{Abhishek.Basu@mbzuai.ac.ae}\sep
   \href{https://abasu.ai}{abasu.ai}\sep
   \href{https://scholar.google.com/citations?user=SG3BWMoAAAAJ&hl=en}{Google Scholar}\sep
   \href{https://github.com/iabh1shekbasu}{GitHub}\sep
-  \href{https://www.linkedin.com/in/iabhishekbasu/}{LinkedIn}}
+  \href{https://www.linkedin.com/in/iabhishekbasu/}{LinkedIn}
 \end{center}
-\vspace{-6pt}
+\vspace{-7pt}
+
+\section{Research Interests}
+Self-evolving multimodal models and agents with verifiable rewards; privacy and safety of vision-language and diffusion models; confidence calibration; medical imaging.
 
 \section{Education}
 \entry{Ph.D. in Computer Vision}{Aug 2026 -- Present}
 \sub{Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)}{Abu Dhabi, UAE}
 \begin{itemize}
-  \item Advisors: Prof.\ Fahad Khan and Prof.\ Salman Khan. Division of Computing and Mathematical Sciences.
-  \item Research focus: self-evolving multimodal models and agents that generate their own training tasks and use verifiable feedback to improve how they reason and choose experiments.
+  \item Advisors: Prof.\ Fahad Khan and Prof.\ Salman Khan. Research focus: self-evolving multimodal models and agents that generate their own training tasks and use verifiable feedback to improve how they reason.
 \end{itemize}
 \gap
 \entry{M.Sc. in Computer Vision}{Aug 2023 -- May 2025}
@@ -87,51 +90,47 @@
   \item \me, Fahad Shamshad, Ashshak Sharifdeen, Karthik Nandakumar, Muhammad Haris Khan.
         \href{https://arxiv.org/abs/2509.15226}{CalibPrompt: Calibration-Aware Prompt Learning for Medical Vision-Language Models}.
         \textit{BMVC}, 2025. Best Poster Award, MBZUAI Research Symposium.
-  \item Arup Sau, Nandita Gautam, \me, Ram Sarkar.
-        \href{https://dl.acm.org/doi/10.1145/3797901}{From Pixels to Prognosis: A Comprehensive Review of Classical and Modern Approaches of Lung Nodule Segmentation for Improved Lung Cancer Diagnosis}.
-        \textit{ACM Computing Surveys}, 2026.
   \item Umaima Rahman, \me, Muhammad Uzair Khattak, Aniq Ur Rahman.
         \href{https://arxiv.org/abs/2408.11493}{XDT-CXR: Investigating Cross-Disease Transferability in Zero-Shot Binary Classification of Chest X-Rays}.
         \textit{Machine Learning for Healthcare (MLHC)}, 2024.
+  \item Arup Sau, Nandita Gautam, \me, Ram Sarkar.
+        \href{https://dl.acm.org/doi/10.1145/3797901}{From Pixels to Prognosis: A Comprehensive Review of Classical and Modern Approaches of Lung Nodule Segmentation for Improved Lung Cancer Diagnosis}.
+        \textit{ACM Computing Surveys}, 2026.
 \end{enumerate}
 
-\section{Research and Industry Experience}
-\entry{Research Engineer I, SPriNT-AI Lab}{Jul 2025 -- Jul 2026}
-\sub{MBZUAI, with Prof.\ Karthik Nandakumar}{Abu Dhabi, UAE}
+\section{Experience}
+\entry{Research Engineer I, \normalfont SPriNT-AI Lab, MBZUAI (with Prof.\ Karthik Nandakumar), Abu Dhabi}{Jul 2025 -- Jul 2026}
 \begin{itemize}
   \item Led Anti-Persona, a defense that protects personal images from identity extraction by personalized vision-language models.
   \item Contributed to safe text-to-image diffusion post-training (SafeDiffusion-R1) and to calibrated prompt tuning of CLIP (CVPR 2026).
 \end{itemize}
 \gap
-\entry{AI Intern}{Apr 2024 -- Jun 2024}
-\sub{Shinobi Security}{Dubai Internet City, UAE}
+\entry{AI Intern, \normalfont Shinobi Security, Dubai Internet City}{Apr 2024 -- Jun 2024}
 \begin{itemize}
   \item Architected a multi-agent system that translates natural language into KQL queries, reaching 90\% accuracy in Azure log analysis.
 \end{itemize}
 \gap
-\entry{Research Intern, CMATER Lab}{Jun 2022 -- Aug 2023}
-\sub{Jadavpur University, under Prof.\ Ram Sarkar}{Kolkata, India (Remote)}
+\entry{Research Intern, \normalfont CMATER Lab, Jadavpur University (under Prof.\ Ram Sarkar), remote}{Jun 2022 -- Aug 2023}
 \begin{itemize}
   \item Co-authored four peer-reviewed papers on lung cancer diagnosis from CT scans; mentored an intern through to a publication.
 \end{itemize}
 \gap
-\entry{PRISM Research Intern, Knox AI Lab}{Feb 2022 -- Aug 2022}
-\sub{Samsung R\&D Institute India}{Bangalore, India (Remote)}
+\entry{PRISM Research Intern, \normalfont Knox AI Lab, Samsung R\&D Institute India, remote}{Feb 2022 -- Aug 2022}
 \begin{itemize}
   \item On-device training of ONNX models with NNTrainer; selected as 1 of 4 students out of 184 in the department.
 \end{itemize}
 
 \section{Honors and Awards}
-\textbf{Runner-Up, Eyes on Heritage Hackathon}, Natural History Museum Abu Dhabi (USD 2,000)\hfill{\small Oct 2026}\par
-\textbf{UAE Golden Visa}, 10-year residency awarded to outstanding graduates of UAE universities\hfill{\small Sep 2025}\par
-\textbf{Travel Grants}: BMVC 2025 (USD 4,500) and CISPA--ELLIS Summer School (EUR 1,000)\hfill{\small 2025}\par
-\textbf{Best Poster Award}, MBZUAI Research Symposium, among 50+ M.Sc.\ and Ph.D.\ submissions\hfill{\small Apr 2025}\par
-\textbf{MBZUAI Graduate Scholarship}, fully funded M.Sc.\ ($\sim$USD 150,000)\hfill{\small Aug 2023}\par
-\textbf{Google ML Bootcamp (India)}, selected among the top 2\% of applicants\hfill{\small Jul 2022}\par
+\award{\textbf{Runner-Up, Eyes on Heritage Hackathon}, Natural History Museum Abu Dhabi (USD 2,000)}{Oct 2026}
+\award{\textbf{UAE Golden Visa}, 10-year residency awarded to outstanding graduates of UAE universities}{Sep 2025}
+\award{\textbf{Travel Grants}: BMVC 2025 (USD 4,500) and CISPA--ELLIS Summer School (EUR 1,000)}{2025}
+\award{\textbf{Best Poster Award}, MBZUAI Research Symposium, among 50+ M.Sc.\ and Ph.D.\ submissions}{Apr 2025}
+\award{\textbf{MBZUAI Graduate Scholarship}, fully funded M.Sc.\ ($\sim$USD 150,000)}{Aug 2023}
+\award{\textbf{Google ML Bootcamp (India)}, selected among the top 2\% of applicants}{Jul 2022}
 
 \section{Teaching, Service and Skills}
-\textbf{Teaching}: Teaching Assistant at MBZUAI for Probabilistic and Statistical Inference (ML703, Spring 2025) and Mathematical Foundations of AI (MTH701, Fall 2024).\par
+\textbf{Teaching}: TA at MBZUAI for Probabilistic and Statistical Inference (ML703, 2025) and Mathematical Foundations of AI (MTH701, 2024).\par
 \textbf{Service}: Reviewer for IEEE Transactions on Dependable and Secure Computing (TDSC).\par
-\textbf{Skills}: Python, C, C++, MATLAB, SQL; PyTorch, TensorFlow, Keras, scikit-learn, OpenCV, Hugging Face; Git, Docker, Linux, Azure.\par
+\textbf{Skills}: Python, C/C++, MATLAB, SQL; PyTorch, TensorFlow, Keras, scikit-learn, OpenCV, Hugging Face; Git, Docker, Linux, Azure.\par
 
 \end{document}
