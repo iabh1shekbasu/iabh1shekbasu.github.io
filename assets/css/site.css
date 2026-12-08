@@ -135,6 +135,7 @@ table.small i{color:var(--muted-strong);font-style:italic;}
 .courses .code{flex:0 0 4rem;font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--muted-strong);font-variant-numeric:tabular-nums;}
 .courses .course{flex:1 1 auto;min-width:0;}
 .courses .with{margin-left:.3rem;font-size:.75rem;color:var(--muted);}
+.courses .eval{display:block;margin:.05rem 0 .3rem;font-size:.78rem;line-height:1.4;color:var(--muted);}
 .courses .when{margin-left:auto;font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;}
 
 /* pill buttons */
